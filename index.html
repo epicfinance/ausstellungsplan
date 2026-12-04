@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ausstellungsplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Stornofabrik-Look wie der Fragenkatalog: fast schwarz, ein Rot, Versalien in der Display-Schrift. Bewusst nur dunkel. */
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0A; --surface:#161616; --surface2:#1F1F1F; --rule:#2A2A2A;
+  --fg:#FFFFFF; --fg2:#BFBFBF; --fg3:#8A8A8A;
+  --red:#B71C1C; --redhot:#E04848; --redsoft:#2A1010; --bone:#F5F2EE;
+  --f-display:"Oswald","Arial Narrow",Arial,sans-serif;
+  --f-body:"Work Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--redhot)}
+:focus-visible{outline:2px solid var(--redhot);outline-offset:2px}
+
+header.hero{padding-block:calc(env(safe-area-inset-top,0px) + 36px) 28px;background:radial-gradient(ellipse at 20% 0%,#4A0A0A 0%,#0A0A0A 70%)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--redhot)}
+h1{font:700 clamp(2.4rem,9vw,3.6rem)/.95 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 12px;text-wrap:balance}
+.lead{color:var(--fg2);max-width:60ch;margin:0}
+
+main{padding-block:8px calc(env(safe-area-inset-bottom,0px) + 56px);display:grid;gap:36px}
+h2{font:700 1.7rem/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px;text-wrap:balance}
+h2 .nr{color:var(--redhot);margin-right:10px}
+h3{font:600 1.15rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin:22px 0 8px;color:var(--bone)}
+p{margin:8px 0}
+
+.video{background:var(--surface);border-top:6px solid var(--red);padding:16px;display:grid;gap:12px}
+.frame{position:relative;aspect-ratio:16/9;max-width:100%;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videolinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+
+ol.fragen{margin:0;padding-left:0;list-style:none;counter-reset:f;display:grid;gap:8px}
+ol.fragen li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;align-items:baseline;background:var(--surface);padding:12px 14px;font-weight:600;font-size:1.05rem}
+ol.fragen li::before{content:counter(f);font:700 1.6rem/1 var(--f-display);color:var(--redhot)}
+
+.weiche{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.weg{background:var(--surface);padding:14px 16px;border-left:4px solid var(--rule)}
+.weg.ja{border-left-color:var(--red)}
+.weg b{display:block;font:700 1.05rem var(--f-display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+
+.ziel{background:radial-gradient(ellipse at center,#B71C1C 0%,#7F1212 55%,#4A0A0A 100%);padding:22px 20px;text-align:center}
+.ziel .gross{font:700 clamp(2.6rem,12vw,4.2rem)/.9 var(--f-display);text-transform:uppercase}
+.ziel p{color:var(--bone);margin:8px 0 0}
+
+.fall{background:var(--surface);padding:18px 18px 10px}
+.fall .tag{display:inline-block;font:600 .75rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--redhot);margin-bottom:6px}
+.sag{border-left:3px solid var(--redhot);background:var(--surface2);padding:10px 14px;margin:12px 0;color:var(--bone)}
+.frage{font-weight:700;color:var(--fg);margin:12px 0}
+.frage::before{content:"Frage: ";color:var(--redhot);font-weight:600}
+
+.tipp{font-size:.9rem;color:var(--fg3);border-top:1px solid var(--rule);padding-top:18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Kaderschmiede · Eskalationsstufe 3</div>
+    <h1>Ausstellungsplan</h1>
+    <p class="lead">Leitfaden für das Gespräch, wenn ein VP auch nach mehreren Absprachen nicht liefert. Am Ende steht ein Ausstellungsplan mit klarem Ziel oder die Abmeldung.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Video</h2>
+    <div class="video">
+      <div class="frame"><iframe src="https://drive.google.com/file/d/15NZ2RxMVM9abTtJ_SMmvjDqfR56iArsE/preview" title="Ausstellungsplan: Herleitung und weitere Infos" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="videolinks"><a href="https://drive.google.com/file/d/15NZ2RxMVM9abTtJ_SMmvjDqfR56iArsE/view" target="_blank" rel="noopener">Video in Google Drive öffnen</a><span style="color:var(--fg3)">Rikmer Ehrke: Herleitung und weitere Infos</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="nr">1</span>Gesprächseröffnung</h2>
+    <ol class="fragen">
+      <li>Wie viele B1 hattest du in den letzten 3–6 Monaten?</li>
+      <li>Bist du damit zufrieden?</li>
+      <li>Wie fühlst du dich damit?</li>
+      <li>Willst du das ändern?</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="nr">2</span>Zwei Möglichkeiten</h2>
+    <div class="weiche">
+      <div class="weg ja"><b>Er will</b>Zeigt der VP, dass er eigentlich will, leitest du das Ziel her.</div>
+      <div class="weg"><b>Kein Wille</b>Ist kein Wille zur Veränderung sichtbar, gehst du direkt zur Ausstellung über.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ziel">
+      <div class="gross">12 B1 in 6 Monaten</div>
+      <p>Das Ziel: der Standard von 2 B1 pro Monat.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="nr">3</span>Ziel herleiten</h2>
+
+    <div class="fall">
+      <span class="tag">Fall A</span>
+      <h3 style="margin-top:0">Ohne IHK, noch auf den Mentor als Berater angewiesen</h3>
+      <p class="frage">Warum bist du hier bei Königswege?</p>
+      <div class="sag">
+        <p>Kennst du das Prinzip der Average 5? Du bist der Durchschnitt der fünf Menschen, mit denen du die meiste Zeit verbringst. Du orientierst dich an anderen, die hier an den Start gehen, und andere orientieren sich an dir. Die Frage ist also, welches Umfeld wir schaffen wollen, um einen gewissen Standard zu halten und im besten Fall weiter zu verbessern.</p>
+        <p>Dafür müssen wir als Team, als Mentoren und als Unternehmen dafür sorgen, dass jeder hier die Chance bekommt und entsprechend gefördert und gefordert wird. Wenn wir es nicht hinbekommen, dir zu helfen, das Mindestmaß zu erfüllen, das du brauchst, um hier erfolgreich und befördert zu werden, dann fehlt aus meiner Sicht die Basis für eine Geschäftsbeziehung, von der vor allem du einen Nutzen hast.</p>
+      </div>
+      <p class="frage">Wie siehst du das?</p>
+      <div class="sag">
+        <p>Ich bin niemand, der direkt die Flinte ins Korn wirft. Ich schlage vor, dass wir nochmal angreifen und die nächsten sechs Monate als Testlauf sehen: Schaffen wir es gemeinsam, zumindest den Standard zu erfüllen, also 2 B1 pro Monat, sprich 12 B1 in sechs Monaten?</p>
+        <p>Wenn es mehr werden, ärgert sich keiner von uns beiden. Wenn es weniger werden, müssen wir uns tief in die Augen schauen und eingestehen, dass es auf diesem Weg nicht weitergeht.</p>
+      </div>
+      <p class="frage">Können wir uns darauf einigen?</p>
+    </div>
+
+    <div class="fall" style="margin-top:12px">
+      <span class="tag">Fall B</span>
+      <h3 style="margin-top:0">Mit IHK, gewinnt und berät Kunden eigenständig</h3>
+      <p>Wie Fall A, zusätzlich:</p>
+      <p class="frage">Wann macht Strukturvertrieb Sinn?</p>
+      <div class="sag">
+        <p>Wenn das, was du an Provision abgibst, dafür verwendet wird, dass du durch das Karrieresystem gepusht und befördert wirst. Also wenn dir deine Upline und das System helfen, ein Mindestmaß an Umsatz zu erreichen und zu wachsen.</p>
+        <p>Wenn wir es nicht hinbekommen, mindestens 2 B1 pro Monat zu produzieren, wirst du nicht befördert und bleibst auf der Stufe Analyst stehen, also bei 29,5 % Umsatzbeteiligung. Da du mittlerweile selbständig beraten kannst und darfst, würde es dann mehr Sinn machen, KW zu verlassen und zu FondsFinanz oder JDC zu gehen und dort als Makler anzufangen. Da bekommst du direkt 90–95 % Umsatzbeteiligung.</p>
+        <p>Dort hast du keinen Zugriff mehr auf uns als System, Struktur und Upline. Gemessen an den Ergebnissen ist das aber egal, denn gemeinsam kriegen wir die 2 B1 pro Monat ja auch nicht hin.</p>
+      </div>
+      <p class="frage">Daher das Ziel: mindestens 2 B1 pro Monat, sonst Abmeldung nach sechs Monaten. Okay?</p>
+    </div>
+  </section>
+
+  <p class="tipp">Zum Speichern: Am iPhone in Safari auf „Teilen“ und „Zum Home-Bildschirm“ tippen, bei Android im Browser-Menü „Zum Startbildschirm hinzufügen“. Dann ist der Leitfaden mit einem Tipp wieder da.</p>
+
+</main>
+</body>
+</html>
